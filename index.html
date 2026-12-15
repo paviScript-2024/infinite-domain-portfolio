@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="An anime-inspired portfolio showcasing skills, projects, and contact details, with a professional and a personal mode." />
+<meta name="claude:search" content="Anime-inspired portfolio for Pavithra with skills, development projects, creative works and contact details. Switches between professional and personal modes. Content can be edited live." />
+<title>Pavi domain</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+:root { color-scheme: dark; --cyan: #62eaff; --pink: #ff61ad; --accent: var(--cyan); --line: #283143; --muted: #b4bfd2; }
+.personal { --accent: var(--pink); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #080b14; color: #f0f3fa; font-family: 'Space Grotesk', sans-serif; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { text-decoration: none; }
+:focus-visible { outline: 2px solid #fafaff; outline-offset: 4px; }
+h1:focus { outline: none; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.jp { font-family: 'Noto Sans JP', sans-serif; }
+.pink { color: var(--pink); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.shell { width: min(1392px, calc(100% - 104px)); margin: 0 auto; }
+.display { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 900; font-style: italic; letter-spacing: -.025em; line-height: .86; margin: 0; }
+.eyebrow { color: var(--accent); font: 600 14px 'IBM Plex Mono', monospace; letter-spacing: .15em; }
+.label { color: var(--accent); font-size: 14px; text-transform: uppercase; }
+
+/* Seal */
+.seal { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 16px; background: radial-gradient(ellipse at center, #0c1c29, transparent 65%), #080b14; }
+.seal .eyebrow { font-size: 14px; letter-spacing: .55em; }
+.seal-title { font-size: clamp(56px, 11vw, 104px); margin: 10px 0 12px; }
+.credit { margin: 0 0 22px; color: var(--muted); font-size: 14px; letter-spacing: .15em; text-transform: uppercase; }
+.seal-btn { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.orb { position: relative; width: min(70vw, 44vh, 390px); min-width: 160px; aspect-ratio: 1; border-radius: 50%; border: 1px solid #378796; color: #8dfbf5; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 50px #1bc9d323; }
+.orb img { width: 100%; height: 100%; object-fit: cover; }
+.glyph { font-size: 96px; }
+.fracture { position: absolute; inset: 0; width: 100%; height: 100%; color: #8dfbf5; filter: drop-shadow(0 0 7px #64fff1); }
+.seal-btn:hover .orb { border-color: #8dfbf5; box-shadow: 0 0 60px #1bc9d34d; }
+.seal.breaking { animation: fade .6s ease-in both; }
+.seal.breaking .orb { animation: rupture .5s ease-out both; }
+.sound { min-height: 44px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.sound:hover { color: var(--cyan); }
+.fog { position: fixed; left: 0; right: 0; bottom: 0; height: min(30dvh, 250px); pointer-events: none; z-index: 5; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 63%); mask-image: linear-gradient(transparent, #000 63%); }
+.fog-base { position: absolute; inset: 0; transform-origin: center bottom; background: radial-gradient(ellipse 44% 47% at 18% 87%, #75e2e785, transparent), radial-gradient(ellipse 47% 52% at 79% 78%, #60bedb99, transparent), radial-gradient(ellipse 64% 54% at 50% 107%, #2b9bacbc, transparent); animation: fog-spread 1.75s both; }
+.plume { position: absolute; left: 50%; top: 84%; height: 88%; width: var(--size); translate: -50% -50%; background: radial-gradient(ellipse 35% 18% at 43% 41%, #bdfff26b, transparent 100%), radial-gradient(ellipse 36% 27% at 61% 49%, var(--color), transparent 100%), radial-gradient(ellipse 33% 22% at 31% 59%, var(--color), transparent 100%), radial-gradient(ellipse 42% 25% at 54% 69%, #649bea68, transparent 100%); animation: mist-drift 1.4s var(--delay) both; }
+
+/* Shell */
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 92px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 23px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.brand small { display: block; margin-top: 6px; font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .13em; color: var(--muted); }
+.mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #398193; border-radius: 16px; color: var(--cyan); background: #10212e; }
+.topnav { display: flex; gap: clamp(14px, 2.4vw, 36px); }
+.topnav a { display: flex; align-items: center; min-height: 44px; gap: 7px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.topnav a:hover, .topnav a[aria-current] { color: var(--accent); }
+.mode { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: #0d121e; }
+.mode button { min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 14px; color: var(--muted); }
+.mode button[aria-pressed=true] { color: var(--accent); background: #172638; box-shadow: inset 0 0 0 1px #395367; }
+.stage { border: 1px solid var(--line); border-radius: 30px; background: radial-gradient(ellipse at 100% 0%, #15263e, transparent 64%), #080b14; margin-top: 8px; }
+.stage.arrive { animation: arrive .55s ease-out both; }
+.inner { padding: 70px 5% 48px; position: relative; }
+.stage-index { position: absolute; top: 21px; left: 23px; font-size: 14px; color: var(--muted); }
+.inner-title { color: var(--accent); font-size: clamp(58px, 8vw, 116px); margin: 17px 0 18px; }
+.intro { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0; }
+.grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+.card { flex: 0 1 calc((100% - 32px) / 3); min-width: 0; padding: clamp(16px, 2vw, 26px); border: 1px solid #34445d; border-radius: 22px; background: linear-gradient(155deg, #172338, #101726); transition: transform .25s, border-color .25s; display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h2 { font-size: clamp(22px, 2.4vw, 31px); line-height: 1.13; margin: 10px 0; font-weight: 700; }
+.card p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 6px; }
+.tags span { border: 1px solid #41516b; border-radius: 999px; padding: 3px 9px; font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); }
+.link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--accent); font-size: 14px; font-weight: 700; text-align: left; }
+.link:hover { text-decoration: underline; }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--pink); background: var(--pink); color: #090d17; font: 600 14px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .035em; }
+.action:hover { background: #ff9acb; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.filters button { min-height: 44px; padding: 0 14px; border: 1px solid #41516b; border-radius: 999px; font-size: 14px; }
+.filters button[aria-pressed=true], .filters button:hover { color: var(--accent); border-color: var(--accent); }
+.art { height: 100px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 16px; font: 700 68px/.8 'Space Grotesk', sans-serif; color: var(--cyan); background: radial-gradient(ellipse, #254666, #0c1223 80%); }
+.art.a1 { color: #c0aaff; }
+.art.a0 { color: var(--cyan); }
+.contact { max-width: 520px; }
+.contact h2 { overflow-wrap: anywhere; margin-bottom: 18px; }
+.manifesto { margin-top: 38px; padding: 24px clamp(20px, 4vw, 48px); border: 1px solid #71385f; border-left: 4px solid var(--pink); border-radius: 22px; background: linear-gradient(95deg, #28142c, #101c2d); }
+.manifesto span { font-size: 13px; letter-spacing: .15em; }
+.manifesto p { margin: 12px 0 8px; color: #d6dcea; font-size: clamp(18px, 2vw, 24px); line-height: 1.35; }
+.manifesto strong { color: var(--cyan); font-size: 14px; text-transform: uppercase; font-weight: 500; }
+.chapters { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0 5% 28px; }
+.chapters a { flex: 1 1 0; display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 0 18px; border: 1px solid var(--line); border-radius: 22px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.chapters a[aria-current], .chapters a:hover { color: var(--accent); background: #101a2a; border-color: var(--accent); }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-height: 49px; margin-top: 17px; padding-block: 8px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.footer b { color: var(--pink); }
+.editbtn { min-height: 40px; padding: 0 12px; border: 1px solid #41516b; border-radius: 999px; font: 500 13px 'IBM Plex Mono', monospace; color: var(--muted); }
+.editbtn:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* Editor */
+.editor { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: #04060ddd; }
+.editor .card { flex: none; width: min(900px, 100%); max-height: 90vh; }
+.editor textarea { width: 100%; min-height: 50vh; margin: 14px 0; padding: 12px; border: 1px solid #41516b; border-radius: 14px; background: #0a0f1a; color: #e6ecf7; font: 13px/1.5 'IBM Plex Mono', monospace; resize: vertical; }
+.err { color: var(--pink); font-size: 14px; margin: 8px 0; }
+
+@keyframes fade { from, 37% { opacity: 1; } to { opacity: 0; } }
+@keyframes rupture { 20% { transform: scale(1.035) rotate(-1.5deg); } 38% { transform: scale(1.055) rotate(1deg); } to { transform: scale(1.16); opacity: 0; } }
+@keyframes arrive { from { opacity: .72; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+@keyframes fog-spread { from, 7% { transform: scale(.1, .35); opacity: 0; animation-timing-function: cubic-bezier(.16,.73,.28,1); } 42% { transform: scale(1.16, 1); opacity: .87; } 64% { opacity: .63; } to { transform: translateX(6vw) scale(1.4, .72); opacity: 0; } }
+@keyframes mist-drift { from { transform: translate(0, 3dvh) scale(.16, .5); opacity: 0; animation-timing-function: cubic-bezier(.16,.73,.28,1); } 40% { transform: translate(calc(var(--x) * .68), var(--y)) rotate(var(--turn)) scale(1, .85); opacity: .73; } 65% { opacity: .43; } to { transform: translate(var(--x), calc(var(--y) + 2dvh)) rotate(var(--turn)) scale(1.28, .65); opacity: 0; } }
+
+@media (max-width: 1023px) { .shell { width: calc(100% - 56px); } .card { flex-basis: calc((100% - 16px) / 2); } .topnav { display: none; } }
+@media (max-width: 680px) { .shell { width: calc(100% - 28px); } .card { flex-basis: 100%; } .chapters a { flex-basis: calc((100% - 10px) / 2); } .inner { padding: 70px 16px 26px; } .stage-index { left: 14px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.0/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+
+const SEAL_SRC = "seal.webp"; // replaced with the uploaded seal image URL
+const GH = "https://github.com/paviScript-2024";
+const EMAIL = "pavithrasenthilkumar1210@gmail.com";
+const routes = ["seal", "domain", "works", "contact"];
+const pages = ["The Seal", "Domain", "Works", "Contact"];
+const num = (n) => String(n + 1).padStart(2, "0");
+
+const DEFAULT = {
+  skills: [
+    { name: "Full Stack Development", type: "01 / DEVELOPMENT", text: "Building complete web experiences across frontend, backend, APIs, and application architecture.", tags: ["Python", "Django", "Java", "Node.js", "React.js", "Spring Boot"] },
+    { name: "Machine Learning & AI", type: "02 / INTELLIGENCE", text: "Creating intelligent systems with computer vision, predictive models, and practical AI integrations.", tags: ["Machine Learning", "Classification", "YOLOv8", "OpenCV", "AI Integration"] },
+    { name: "UI/UX & Digital Design", type: "03 / DESIGN", text: "Shaping clear, expressive interfaces and digital visuals with a strong focus on user experience.", tags: ["Figma", "Canva", "Adobe Photoshop"] },
+  ],
+  projects: [
+    { name: "Respira", cat: 1, sym: "肺", type: "AI / ML / IoT / MOBILE", text: "An IoT smart health monitoring app for industrial workers, combining physiological and environmental data with ML to flag potential COPD and asthma risks.", tech: ["Flutter", "Dart", "Firebase", "IoT", "Machine Learning"] },
+    { name: "JOY", cat: 1, sym: "声", type: "AI / PYTHON / BACKEND", text: "A healthcare voice assistant with LLM-powered guidance, reminders, emergency escalation checks, speech recognition, and safety guardrails.", tech: ["Python", "FastAPI", "LLM API", "Web Speech API"] },
+    { name: "SPARK", cat: 1, sym: "火", type: "AI / ML / DJANGO", text: "An explainable career project recommender that ranks portfolio ideas by skills, goals, and difficulty, then builds learning roadmaps.", tech: ["Python", "Django", "Recommendation Algorithms", "Pytest"] },
+    { name: "LORA", cat: 0, sym: "音", type: "PYTHON / AUTOMATION", text: "A personal voice assistant that understands spoken commands, answers through text-to-speech, searches the web, and opens tools.", tech: ["Python", "SpeechRecognition", "pyttsx3", "Automation"] },
+    { name: "To-Do", cat: 0, sym: "済", type: "FULL STACK WEB", text: "A Korean-inspired productivity app for managing daily tasks, notes, and personal vision boards through a Node and Express REST API.", tech: ["JavaScript", "Node.js", "Express.js", "REST APIs", "JSON"] },
+  ],
+  interests: [
+    { name: "Digital Art & Illustration", type: "DIGITAL ART / ILLUSTRATION", text: "Anime-inspired art focused on colour, expression, and composition.", tags: ["Krita", "Digital Drawing", "Illustration"] },
+    { name: "Anime Character Creation", type: "AI ART / CREATIVE PROMPTING", text: "Original characters shaped through outfits, expressions, and detailed prompts.", tags: ["AI Prompting", "Character Design", "Art Direction"] },
+    { name: "Anime Storytelling & Worldbuilding", type: "CREATIVE WRITING / STORYTELLING", text: "Characters, emotional arcs, and fantasy worlds built from simple ideas.", tags: ["Story Ideation", "Worldbuilding"] },
+  ],
+  works: [
+    { name: "Anime Portrait Studies", cat: 0, sym: "描", type: "DIGITAL ART", text: "Expressive portraits exploring colour, light, and emotion.", tech: ["Krita", "Digital Drawing"] },
+    { name: "Outfit & Expression Sheets", cat: 1, sym: "装", type: "CHARACTER DESIGN", text: "Outfit, expression, and mood variations for original characters.", tech: ["AI Prompting", "Visual Concepts"] },
+  ],
+};
+
+// Shared content: every viewer with the link sees the same copy, updated live.
+function useSharedContent() {
+  const [data, setData] = useState(DEFAULT);
+  const [ref, setRef] = useState(null);
+  useEffect(() => {
+    let live = true, off = null;
+    (async () => {
+      try {
+        const db = window.claude && (await window.claude.use("db"));
+        if (!db || !live) return;
+        const doc = db.doc("site/content");
+        off = doc.onSnapshot((snap) => {
+          if (live && snap.exists) setData({ ...DEFAULT, ...snap.data() });
+        });
+        setRef(doc);
+      } catch (e) { /* shared storage unavailable: show the built-in copy */ }
+    })();
+    return () => { live = false; if (typeof off === "function") off(); };
+  }, []);
+  return { data, setData, ref };
+}
+
+function playBreak() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    const buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = buf;
+    f.type = "bandpass";
+    f.frequency.setValueAtTime(3600, t);
+    f.frequency.exponentialRampToValueAtTime(440, t + 1);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 1);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t);
+    src.stop(t + 1);
+    src.onended = () => ac.close();
+  } catch (e) { /* visual transition still works without audio */ }
+}
+
+const PLUMES = [
+  [-52, -2, 65, 110, -4, '#43dadb'], [54, -3, 68, 135, 3, '#4fbcff'],
+  [-38, 2, 73, 165, 5, '#299fe6'], [39, 1, 75, 200, -4, '#40dfd4'],
+  [-28, -5, 59, 235, -6, '#59baff'], [27, -6, 62, 270, 6, '#3adbd4'],
+  [-16, 0, 67, 305, -2, '#65ede5'], [17, 2, 69, 340, 2, '#4eb8ee'],
+];
+
+function Fog() {
+  return (
+    <div className="fog" aria-hidden="true">
+      <div className="fog-base" />
+      {PLUMES.map(([x, y, size, delay, turn, color]) => (
+        <span key={delay} className="plume" style={{ '--x': x + 'vw', '--y': y + 'dvh', '--size': size + 'vw', '--delay': delay + 'ms', '--turn': turn + 'deg', '--color': color }} />
+      ))}
+    </div>
+  );
+}
+
+function Tags({ list }) {
+  return <div className="tags">{list.map((t) => <span key={t}>{t}</span>)}</div>;
+}
+
+function App() {
+  const { data, setData, ref } = useSharedContent();
+  const [page, setPage] = useState(() => Math.max(0, routes.indexOf(location.hash.slice(1))));
+  const [personal, setPersonal] = useState(false);
+  const [filter, setFilter] = useState(null);
+  const [opening, setOpening] = useState(false);
+  const [sound, setSound] = useState(true);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [err, setErr] = useState("");
+  const titleRef = useRef(null);
+  const timers = useRef([]);
+
+  useEffect(() => {
+    const onHash = () => {
+      timers.current.forEach(clearTimeout);
+      setOpening(false);
+      setPage(Math.max(0, routes.indexOf(location.hash.slice(1))));
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    if (page > 0 || location.hash) titleRef.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [page]);
+
+  function go(i) {
+    timers.current.forEach(clearTimeout);
+    setOpening(false);
+    if (i === page) return;
+    history.pushState(null, "", "#" + routes[i]);
+    setPage(i);
+  }
+
+  function unseal() {
+    if (opening) return;
+    if (sound) playBreak();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return go(1);
+    setOpening(true);
+    timers.current.push(setTimeout(() => {
+      history.pushState(null, "", "#domain");
+      setPage(1);
+      timers.current.push(setTimeout(() => setOpening(false), 1140));
+    }, 610));
+  }
+
+  function openEditor() {
+    setDraft(JSON.stringify(data, null, 2));
+    setErr("");
+    setEditing(true);
+  }
+
+  async function save() {
+    let v;
+    try { v = JSON.parse(draft); } catch (e) { setErr("That isn’t valid JSON: " + e.message); return; }
+    if (!v.skills || !v.projects || !v.interests || !v.works) {
+      setErr("Keep the skills, projects, interests and works sections.");
+      return;
+    }
+    if (ref) {
+      try { await ref.set(v); } catch (e) { setErr("Couldn’t save. You may not have edit access."); return; }
+    }
+    setData(v);
+    setEditing(false);
+  }
+
+  const sealNode = (
+      <main className={"seal" + (opening ? " breaking" : "")}>
+        <div className="eyebrow jp">領域展開</div>
+        <h1 className="display seal-title">THE SEAL<span className="pink">.</span></h1>
+        <p className="credit mono">Pavithra’s portfolio</p>
+        <button className="seal-btn" onClick={unseal} disabled={opening} aria-label="Break the hand seal and enter the portfolio">
+          <span className="orb">{SEAL_SRC ? <img src={SEAL_SRC} alt="" /> : <span className="glyph">✦</span>}{opening && <svg className="fracture" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="m95 0 12 42-17 17 19 29-12 20 13 23-19 34 9 35M0 86l49 5 21 23 27-6m12-20 19-18 36 8 36-18m-90 71 29 16 17 34" /></svg>}</span>
+          <span className="action">{opening ? "Seal breaking…" : "Break the seal"} →</span>
+        </button>
+        <button className="mono sound" aria-pressed={sound} onClick={() => setSound((s) => !s)}>Sound {sound ? "on" : "off"}</button>
+      </main>
+  );
+
+  const isDomain = page === 1, isWorks = page === 2, isContact = page === 3;
+  const title = isDomain ? (personal ? "SIDE QUESTS" : "MY DOMAIN") : isWorks ? "THE WORKS" : "LET’S TALK";
+  const eyebrow = isDomain ? (personal ? "OFF THE CLOCK" : "DOMAIN EXPANSION") : isWorks ? (personal ? "SIDE QUEST ARCHIVE" : "SELECTED DEVELOPMENT WORK") : "OPEN CHANNEL";
+
+  const siteNode = (
+    <div className={personal ? "personal" : ""}>
+      <header className="shell header">
+        <a href="#seal" className="brand" onClick={(e) => { e.preventDefault(); go(0); }} aria-label="Pavithra’s portfolio home">
+          <span className="mark">✦</span>
+          <span>PAVITHRA<span className="pink">.</span><small className="mono">PORTFOLIO</small></span>
+        </a>
+        <nav className="topnav" aria-label="Main navigation">
+          {pages.map((p, i) => (
+            <a key={p} href={"#" + routes[i]} aria-current={page === i ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(i); }}>
+              <span className="mono">{num(i)}</span>&nbsp;{p}
+            </a>
+          ))}
+        </nav>
+        <div className="mode mono" role="group" aria-label="Portfolio mode">
+          <button aria-pressed={!personal} onClick={() => { setPersonal(false); setFilter(null); }}>Professional</button>
+          <button aria-pressed={personal} onClick={() => { setPersonal(true); setFilter(null); }}>Personal</button>
+        </div>
+      </header>
+
+      <main className={"shell stage" + (opening ? " arrive" : "")}>
+        <section className="inner" aria-labelledby="page-title">
+          <div className="stage-index mono">CHAPTER {num(page)} <b>//</b> {pages[page].toUpperCase()}</div>
+          <div className="eyebrow">{eyebrow}</div>
+          <h1 ref={titleRef} tabIndex={-1} id="page-title" className="display inner-title">{title}<span className="pink">.</span></h1>
+
+          {isDomain && <>
+            <p className="intro">{personal ? "Beyond code: art, characters, and imagined worlds." : "Three domains. One practice built around development, intelligence, and design."}</p>
+            <div className="grid">
+              {(personal ? data.interests : data.skills).map((it, i) => (
+                <article className="card" key={it.name}>
+                  <div className="label mono">{num(i)} / {it.type}</div>
+                  <h2>{it.name}</h2>
+                  <p>{it.text}</p>
+                  <Tags list={it.tags} />
+                  {(!personal || i < 2) && (
+                    <button className="link" onClick={() => { setFilter(i); go(2); }}>
+                      {personal ? "View creative works" : "View related work"} ↗
+                    </button>
+                  )}
+                </article>
+              ))}
+            </div>
+            {personal && (
+              <aside className="manifesto">
+                <span className="mono pink">SIDE QUESTS MANIFESTO</span>
+                <p>Some things are drawn. Others begin with a prompt.</p>
+                <strong className="mono">Creating worlds, one idea at a time.</strong>
+              </aside>
+            )}
+          </>}
+
+          {isWorks && <>
+            <p className="intro">{personal ? "Digital art and character outfit studies." : "Development projects organized by the skills they put into practice."}</p>
+            <div className="filters" role="group" aria-label="Filter projects">
+              <button aria-pressed={filter === null} onClick={() => setFilter(null)}>{personal ? "All creative works" : "All projects"}</button>
+              {(personal ? data.interests.slice(0, 2) : data.skills).map((it, i) => (
+                <button key={it.name} aria-pressed={filter === i} onClick={() => setFilter(i)}>{it.name}</button>
+              ))}
+            </div>
+            <div className="grid">
+              {(personal ? data.works : data.projects)
+                .filter((p) => filter === null || filter === p.cat)
+                .map((p) => (
+                  <article className="card" key={p.name}>
+                    <div className={"art a" + p.cat} aria-hidden="true">{p.sym}</div>
+                    <div className="label mono">{p.type}</div>
+                    <h2>{p.name}</h2>
+                    <p>{p.text}</p>
+                    <Tags list={p.tech} />
+                    {!personal && <a className="link" href={GH} target="_blank" rel="noreferrer">View on GitHub ↗</a>}
+                  </article>
+                ))}
+            </div>
+          </>}
+
+          {isContact && <>
+            <p className="intro">Have a project or design in mind, or just want to say hi? Send a signal.</p>
+            <div className="card contact">
+              <div className="label mono">EMAIL / OPEN CHANNEL</div>
+              <h2>{EMAIL}</h2>
+              <div className="row">
+                <a className="action" href={"mailto:" + EMAIL}>Open email ↗</a>
+                <a className="link" href={GH} target="_blank" rel="noreferrer">GitHub profile ↗</a>
+              </div>
+            </div>
+          </>}
+        </section>
+
+        <nav className="chapters" aria-label="Portfolio chapters">
+          {pages.map((p, i) => (
+            <a key={p} href={"#" + routes[i]} aria-current={page === i ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(i); }}>
+              <span className="mono">{num(i)}</span>{p}
+            </a>
+          ))}
+        </nav>
+      </main>
+
+      <footer className="shell footer">
+        <span><b>✦</b> DESIGNED OUTSIDE THE ORDINARY</span>
+        <span className="row"><span className="mono">PAVITHRA // <span className="jp">領域展開</span></span>
+          <button className="editbtn" onClick={openEditor}>Edit content</button></span>
+      </footer>
+
+      {editing && (
+        <div className="editor" role="dialog" aria-modal="true" aria-label="Edit site content">
+          <div className="card">
+            <div className="label mono">LIVE CONTENT · SAVES APPLY FOR EVERYONE</div>
+            <textarea value={draft} onChange={(e) => setDraft(e.target.value)} spellCheck={false} aria-label="Content JSON" />
+            {err && <p className="err" role="alert">{err}</p>}
+            <div className="row">
+              <button className="action" onClick={save}>Save changes</button>
+              <button className="link" onClick={() => setEditing(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <>
+      {page === 0 ? sealNode : siteNode}
+      {opening && <Fog />}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
